@@ -117,7 +117,7 @@ class DockerClient:
         kwargs: dict[str, Any] = {
             "read_only": True,
             "security_opt": ["no-new-privileges:true"],
-            "tmpfs": {"/tmp": "rw,nosuid,nodev,size=64m"},  # nosec B108: container tmpfs mount.
+            "tmpfs": {"/tmp": "rw,nosuid,nodev,size=512m"},  # nosec B108: container tmpfs mount.
             "user": "0:0",
         }
         if source_container is not None:

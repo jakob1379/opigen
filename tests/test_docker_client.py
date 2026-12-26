@@ -69,7 +69,7 @@ def test_run_worker_uses_hardened_container_options():
     run_kwargs = docker_client.client.containers.run_kwargs
     assert run_kwargs["read_only"] is True
     assert run_kwargs["security_opt"] == ["no-new-privileges:true"]
-    assert run_kwargs["tmpfs"] == {"/tmp": "rw,nosuid,nodev,size=64m"}
+    assert run_kwargs["tmpfs"] == {"/tmp": "rw,nosuid,nodev,size=512m"}
     assert run_kwargs["user"] == "0:0"
     assert run_kwargs["volumes"] == {"/host/repo": {"bind": "/repo", "mode": "rw"}}
 

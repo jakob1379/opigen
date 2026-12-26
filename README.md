@@ -101,6 +101,12 @@ when the socket is group-readable. The ephemeral restic worker containers are
 started as root so they can read arbitrary source volume ownership, but they run
 with `no-new-privileges`, a read-only root filesystem, and a `/tmp` tmpfs.
 
+Each worker's `/tmp` can grow to 512 MB. It holds restic's temporary upload
+files and its cache. The space is in the host's memory, and 512 MB is a limit,
+not a reservation. A larger `--pack-size` needs more of it. For a very large
+repository, add `--no-cache` to `[restic] global_args` to keep the cache out of
+it.
+
 ## Configuration
 
 Example config:
