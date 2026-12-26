@@ -92,7 +92,7 @@ def serve(
     health_server = HealthServer(config_path=config, config=config_data)
     health_server.start()
     try:
-        serve_scheduler(
+        ok = serve_scheduler(
             config_data.schedule,
             orchestrator.run_once,
             on_next_run=lambda next_run: state_store.update(
@@ -101,6 +101,8 @@ def serve(
         )
     finally:
         health_server.stop()
+    if not ok:
+        raise typer.Exit(code=1)
 
 
 @restore_app.command("list")
@@ -168,11 +170,7 @@ def restore_volume(
 
 
 def main(argv: list[str] | None = None) -> int:
-    try:
-        app(args=argv, standalone_mode=False)
-    except typer.Exit as exc:
-        return int(exc.exit_code or 0)
-    return 0
+    return app(args=argv, standalone_mode=False) or 0
 
 
 def _build_orchestrator(

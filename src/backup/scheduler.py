@@ -38,11 +38,10 @@ def serve(
     *,
     sleep: Callable[[float], None] = time_module.sleep,
     on_next_run: Callable[[datetime], None] | None = None,
-) -> None:
+) -> bool:
     if not schedule.enabled:
         LOGGER.info("schedule_disabled_running_once")
-        run_once()
-        return
+        return run_once()
 
     while True:
         now = datetime.now().astimezone()
