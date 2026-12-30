@@ -341,6 +341,13 @@ Run tests:
 nix flake check
 ```
 
+Run only the Python tests, in seconds and without Nix:
+
+```bash
+uv run --no-project --python 3.14 --with docker --with structlog --with typer \
+  --with pytest -- python -m pytest -q
+```
+
 Run the Docker integration test:
 
 ```bash
@@ -350,6 +357,18 @@ nix develop -c env OPIGEN_RUN_DOCKER_INTEGRATION=1 pytest -q -m integration
 The integration test creates a labeled Docker container with a named volume,
 runs `nix run .#backup` against it, stores a local restic repository through a
 worker bind mount, and validates the snapshot with `restic dump` in Docker.
+
+To try restic or the Docker SDK without the real services:
+
+- An S3 repository:
+  `rclone serve s3 --auth-key <id>,<secret> --addr 127.0.0.1:<port> <dir>`, with
+  the same ID and secret as the AWS credentials.
+- restic keeps retrying a repository it can't reach for minutes, so put a
+  `timeout` around it.
+- restic unlinks its temporary files while it uses them, so `du` shows 0. To
+  measure them, point `TMPDIR` at a tmpfs and read its use with `df`.
+- A stub Docker API, with `DOCKER_HOST=tcp://127.0.0.1:<port>`, must return
+  `Config.Tty` for a container, or the SDK's `logs()` raises `KeyError`.
 
 Run the CLI locally from the Nix-built app:
 
