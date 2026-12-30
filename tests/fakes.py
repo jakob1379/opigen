@@ -7,6 +7,12 @@ from backup.docker_client import ImageMetadata, Mount, WorkerResult
 
 @dataclass
 class FakeContainer:
+    """A container for `FakeDockerClient`.
+
+    Give it both the `backup.enabled` and `backup.group` labels. Without the group the
+    run skips it and can still return the exit code a test expects.
+    """
+
     name: str
     status: str = "running"
     labels: dict[str, str] = field(default_factory=dict)
